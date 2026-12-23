@@ -1,0 +1,363 @@
+{
+ "shop": {
+  "name": "السيد لجميع أنواع الخضروات والفواكه",
+  "whatsapp": "201120594906",
+  "phones": [
+   "01120594906",
+   "01004692233"
+  ],
+  "links": {
+   "اللوكيشن": "https://maps.app.goo.gl/osHjjNoBjenLuZ1V6",
+   "قناة الواتساب": "https://whatsapp.com/channel/0029VbC4WHh6WaKo9xsoq908",
+   "تيك توك": "https://www.tiktok.com/@user3267570795725"
+  }
+ },
+ "updated": "2026-12-24",
+ "items": [
+  {
+   "name": "يوسفي بلدي",
+   "cat": "فاكهة وعروض",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "رمان",
+   "cat": "فاكهة وعروض",
+   "price": 40.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "برتقال بُسرة قطيع فلاحي",
+   "cat": "فاكهة وعروض",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "فراولة",
+   "cat": "فاكهة وعروض",
+   "price": 50.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "جوافة",
+   "cat": "فاكهة وعروض",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "موز",
+   "cat": "فاكهة وعروض",
+   "price": 35.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "تفاح أحمر",
+   "cat": "فاكهة وعروض",
+   "price": 75.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "طماطم بلدي",
+   "cat": "الأساسيات",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "برنيكة الطماطم",
+   "cat": "الأساسيات",
+   "price": 500.0,
+   "unit": "برنيكة",
+   "available": true
+  },
+  {
+   "name": "بطاطس",
+   "cat": "الأساسيات",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بطاطس صغيرة للمحشي والسليق",
+   "cat": "الأساسيات",
+   "price": 15.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بطاطا",
+   "cat": "الأساسيات",
+   "price": 12.5,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بصل أبيض",
+   "cat": "الأساسيات",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بصل أحمر",
+   "cat": "الأساسيات",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "ثوم مقشر صافي",
+   "cat": "الأساسيات",
+   "price": 50.0,
+   "unit": "نصف كيلو",
+   "available": true
+  },
+  {
+   "name": "قرنبيطة",
+   "cat": "الأساسيات",
+   "price": 30.0,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "فاصوليا خضراء",
+   "cat": "الخضار والفلفل",
+   "price": 40.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بسلة خضراء",
+   "cat": "الخضار والفلفل",
+   "price": 50.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "خيار بلدي",
+   "cat": "الخضار والفلفل",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "كوسة",
+   "cat": "الخضار والفلفل",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "جزر",
+   "cat": "الخضار والفلفل",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بنجر",
+   "cat": "الخضار والفلفل",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "ليمون بلدي",
+   "cat": "الخضار والفلفل",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "باذنجان رومي",
+   "cat": "الخضار والفلفل",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true,
+   "offerQty": 2,
+   "offerPrice": 35
+  },
+  {
+   "name": "باذنجان مخدة",
+   "cat": "الخضار والفلفل",
+   "price": 25.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "باذنجان عروس",
+   "cat": "الخضار والفلفل",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "فلفل ألوان",
+   "cat": "الخضار والفلفل",
+   "price": 50.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "فلفل رومي",
+   "cat": "الخضار والفلفل",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "فلفل حار",
+   "cat": "الخضار والفلفل",
+   "price": 20.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "سبانخ",
+   "cat": "الورقيات",
+   "price": 10.0,
+   "unit": "حزمة",
+   "available": true
+  },
+  {
+   "name": "كابوتشي",
+   "cat": "الورقيات",
+   "price": 15.0,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "خُضرة",
+   "cat": "الورقيات",
+   "price": 5.0,
+   "unit": "حزمتين",
+   "available": true
+  },
+  {
+   "name": "نعناع",
+   "cat": "الورقيات",
+   "price": 5.0,
+   "unit": "حزمتين",
+   "available": true
+  },
+  {
+   "name": "جرجير",
+   "cat": "الورقيات",
+   "price": 5.0,
+   "unit": "حزمة",
+   "available": true
+  },
+  {
+   "name": "بصل أخضر",
+   "cat": "الورقيات",
+   "price": 5.0,
+   "unit": "حزمة",
+   "available": true
+  },
+  {
+   "name": "قلقاس",
+   "cat": "الورقيات",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "سلق",
+   "cat": "الورقيات",
+   "price": 5.0,
+   "unit": "حزمة",
+   "available": true
+  },
+  {
+   "name": "كرنب",
+   "cat": "المجهز",
+   "price": 35.0,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "طماطم مضروبة في الخلاط",
+   "cat": "المجهز",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "سبانخ مجهزة",
+   "cat": "المجهز",
+   "price": 25.0,
+   "unit": "حزمتين",
+   "available": true
+  },
+  {
+   "name": "كرنب جاهز مسلوق",
+   "cat": "المجهز",
+   "price": 65.0,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "فاصوليا خضراء مجهزة",
+   "cat": "المجهز",
+   "price": 40.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "بسلة خضراء مجهزة",
+   "cat": "المجهز",
+   "price": 70.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "قلقاس مجهز",
+   "cat": "المجهز",
+   "price": 40.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "كيس شوربة خضار",
+   "cat": "المجهز",
+   "price": 30.0,
+   "unit": "كيس",
+   "available": true
+  },
+  {
+   "name": "كوسة متقورة",
+   "cat": "المجهز",
+   "price": 40.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "باذنجان عروس متقور",
+   "cat": "المجهز",
+   "price": 30.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "باذنجان مخدة متقور للمحشي",
+   "cat": "المجهز",
+   "price": 35.0,
+   "unit": "كيلو",
+   "available": true
+  },
+  {
+   "name": "الكوتش",
+   "cat": "المجهز",
+   "price": 10.0,
+   "unit": "واحدة",
+   "available": true
+  }
+ ]
+}

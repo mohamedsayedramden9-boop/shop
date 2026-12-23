@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+:root{--bg:#f3f8ee;--card:#fff;--ink:#17301f;--green:#1f6b3a;--sun:#ffc629;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#102016;--card:#193022;--ink:#eef6e9}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:#fff;padding:28px 16px;border-bottom:8px solid var(--sun)}
+header h1{margin:0;font-weight:900;font-size:2rem}
+main,header div{max-width:720px;margin:auto}
+main{padding:16px}
+input,select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #8aa893;background:var(--card);color:var(--ink);max-width:100%}
+button{background:var(--green);color:#fff;border:0;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button[aria-pressed=true]{background:var(--sun);color:#17301f}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);padding:12px;margin-bottom:8px;border-radius:10px}
+.price{background:var(--sun);color:#17301f;font-weight:900;padding:4px 12px;border-radius:6px;white-space:nowrap}
+.off{opacity:.5}
+.edit{flex-wrap:wrap;justify-content:flex-start}
+.edit input[type=number]{width:90px}
+.edit input[type=text]{width:130px}
+.box{display:grid;gap:8px;margin-bottom:16px}
+.name{flex:1;display:grid}.qty{width:80px}#bar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border-top:4px solid var(--sun)}footer{display:flex;flex-wrap:wrap;gap:12px}footer a{color:inherit}
+header,#bar button,.filters button[aria-pressed=true]{background:linear-gradient(120deg,#0f9d58,#7b2ff7,#ff3d71,#ff8a00,#0f9d58);background-size:300% 100%;color:#fff;animation:flow 10s linear infinite}
+header{border-bottom:0;text-shadow:0 1px 4px #0008}
+.price{background:linear-gradient(110deg,#ffd000,#ff9d2f,#7cf29a,#ffd000);background-size:300% 100%;animation:flow 8s linear infinite}
+.row{border-inline-start:5px solid #0f9d58;transition:transform .2s}
+.row:nth-child(3n+2){border-color:#ff3d71}
+.row:nth-child(3n){border-color:#ff8a00}
+.row:hover,.row:focus-within{transform:scale(1.015)}
+@keyframes flow{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.edit .name{flex:1 1 100%}.edit details{flex-basis:100%}.edit details input,.edit details select,.edit details button{margin:4px}.edit>button{min-width:48px;font-size:1.3rem}
+:root{--bg:#0e0b24;--card:#ffffff14;--ink:#f5f3ff;color-scheme:dark}
+body{background:radial-gradient(at 0 0,#3b1d8f,transparent 55%),radial-gradient(at 100% 40%,#0b6b5d,transparent 55%),radial-gradient(at 20% 100%,#8f1d5c,transparent 55%),#0e0b24;background-attachment:fixed;min-height:100vh}
+header{border-radius:0 0 32px 32px;box-shadow:0 10px 40px #7b2ff766}
+.row{background:var(--card);backdrop-filter:blur(12px);border:1px solid #ffffff26;border-radius:20px;box-shadow:0 8px 24px #0004}
+input,select{background:#1d1940;border:1px solid #ffffff40;border-radius:14px}
+button{border-radius:999px;font-weight:700;background:linear-gradient(120deg,#7b2ff7,#ff3d71);box-shadow:0 4px 16px #ff3d7155}
+.filters button{background:#ffffff1a;box-shadow:none}
+.price{border-radius:999px;box-shadow:0 0 18px #ffd00066}
+#bar{background:#17123aee;border-top:1px solid #ffffff33;border-radius:24px 24px 0 0}

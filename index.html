@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أسعار الخضار والفاكهة</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><h1 id="name"></h1><p id="info"></p></div></header>
+<main><div class="filters" id="filters"></div><input id="q" type="search" placeholder="دوّر على صنف"><div id="list"></div>
+<div class="box"><input id="who" placeholder="الاسم"><input id="where" placeholder="العنوان"></div><footer id="links"></footer><p><a href="admin.html">دخول الإدارة</a></p></main>
+<div id="bar"><b id="total"></b><button id="send">ابعت الطلب واتساب</button></div>
+<script>
+let data,cat="الكل";const cart={};
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function link(t,u){const a=el("a","",t);a.href=u;return a}
+const cost=(i,n)=>{const o=i.offerQty>0&&i.offerPrice>0?Math.floor(n/i.offerQty):0;return o*(i.offerPrice||0)+(n-o*(i.offerQty||0))*i.price};
+const chosen=()=>data.items.filter(i=>i.available&&cart[i.name]);
+const sum=()=>chosen().reduce((s,i)=>s+cost(i,cart[i.name]),0);
+const total=()=>$("total").textContent="الإجمالي: "+sum()+" ج";
+function draw(){
+ $("filters").replaceChildren(...["الكل",...new Set(data.items.map(i=>i.cat))].map(c=>{const b=el("button","",c);b.setAttribute("aria-pressed",c===cat);b.onclick=()=>{cat=c;draw()};return b}));
+ const rows=data.items.filter(i=>(cat==="الكل"||i.cat===cat)&&i.name.includes($("q").value.trim())).map(i=>{
+  const r=el("div","row"+(i.available?"":" off"),""),n=el("div","name","");
+  n.append(el("b","",i.name));if(i.offerQty>0&&i.offerPrice>0)n.append(el("small","",`عرض: ${i.offerQty} ${i.unit} بـ ${i.offerPrice} ج`));
+  r.append(n,el("span","price",i.available?`${i.price} ج / ${i.unit}`:"خلص النهارده"));
+  if(i.available){const q=el("input","qty","");q.type="number";q.min=0;q.step=i.unit==="كيلو"?.5:1;q.placeholder="الكمية";q.setAttribute("aria-label","كمية "+i.name);q.value=cart[i.name]||"";q.oninput=()=>{cart[i.name]=Math.max(0,Number(q.value));total()};r.append(q)}
+  return r});
+ $("list").replaceChildren(...rows.length?rows:[el("p","","مفيش صنف بالاسم ده")]);total()
+}
+$("send").onclick=()=>{
+ if(!chosen().length)return alert("اختار صنف واحد على الأقل");
+ const lines=chosen().map(i=>`- ${i.name}: ${cart[i.name]} × ${i.unit} = ${cost(i,cart[i.name])} ج`);
+ const msg=["طلب جديد",...lines,"الإجمالي: "+sum()+" ج","الاسم: "+$("who").value,"العنوان: "+$("where").value].join("\n");
+ location.href=`https://wa.me/${data.shop.whatsapp}?text=${encodeURIComponent(msg)}`};
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{data=d;$("name").textContent=d.shop.name;$("info").textContent="أسعار يوم "+d.updated.split("-").reverse().join("/");
+ $("links").append(...d.shop.phones.map(p=>link("اتصل "+p,"tel:"+p)),...Object.entries(d.shop.links).map(([t,u])=>link(t,u)));
+ $("q").oninput=draw;draw()}).catch(()=>$("list").textContent="الأسعار ماتحملتش، حدّث الصفحة.");
+</script></body></html>

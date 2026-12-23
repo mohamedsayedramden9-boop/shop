@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إدارة الأسعار</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><h1>إدارة الأسعار</h1></div></header>
+<main>
+<div class="box" id="login">
+ <input id="repo" placeholder="username/repo" dir="ltr">
+ <input id="token" type="password" placeholder="مفتاح GitHub (Token)" dir="ltr">
+ <button id="enter">دخول</button>
+</div>
+<div id="panel" hidden><input id="find" type="search" placeholder="دوّر على صنف"> <button id="add">إضافة صنف</button><div id="list"></div><div id="bar"><span id="msg" role="status"></span><button id="save">حفظ الأسعار</button></div></div>
+<p id="note"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data,sha;
+const say=t=>$($("panel").hidden?"note":"msg").textContent=t;
+$("repo").value=localStorage.repo||(location.hostname.endsWith("github.io")?location.hostname.split(".")[0]+"/"+location.pathname.split("/")[1]:"");
+$("token").value=localStorage.token||"";
+async function api(opt={}){
+ const r=await fetch(`https://api.github.com/repos/${$("repo").value.trim()}/contents/data.json`,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+$("token").value.trim(),Accept:"application/vnd.github+json"}});
+ if(!r.ok)throw r.status;return r.json()}
+function field(i,key,type){const e=document.createElement("input");e.type=type;e[type==="checkbox"?"checked":"value"]=i[key];e.setAttribute("aria-label",key);
+ e.oninput=()=>i[key]=type==="checkbox"?e.checked:type==="number"?Number(e.value):e.value;return e}
+function choose(i,key,opts){const s=document.createElement("select");opts.forEach(o=>s.add(new Option(o)));s.value=i[key];s.onchange=()=>i[key]=s.value;return s}
+function btn(t,f){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;return b}
+function draw(){const s=$("find").value.trim();$("list").replaceChildren(...data.items.filter(i=>!i.name||i.name.includes(s)).map(i=>{
+ const r=document.createElement("div");r.className="row edit";
+ const title=document.createElement("b");title.className="name";title.textContent=i.name||"صنف جديد";
+ const price=field(i,"price","number");
+ const bump=d=>()=>{i.price=Math.max(0,i.price+d);price.value=i.price};
+ const l=document.createElement("label");l.append(field(i,"available","checkbox")," متاح");
+ const more=document.createElement("details");more.open=!i.name;const sm=document.createElement("summary");sm.textContent="تفاصيل أكتر";
+ const [oq,op]=["offerQty","offerPrice"].map((k,j)=>{const x=field(i,k,"number");x.value=i[k]||"";x.placeholder=j?"سعر العرض":"كمية العرض";return x});
+ const name=field(i,"name","text");name.placeholder="اسم الصنف";
+ more.append(sm,name,choose(i,"unit",["كيلو","نصف كيلو","برنيكة","واحدة","حزمة","حزمتين","كيس"]),choose(i,"cat",[...new Set(data.items.map(x=>x.cat))]),oq,op,btn("حذف الصنف",()=>{if(confirm("تحذف الصنف؟")){data.items.splice(data.items.indexOf(i),1);draw()}}));
+ r.append(title,btn("−",bump(-1)),price,btn("+",bump(1)),l,more);return r}))}
+$("find").oninput=draw;
+$("enter").onclick=async()=>{say("بيحمّل...");try{
+ const f=await api();sha=f.sha;
+ data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,"")),c=>c.charCodeAt(0))));
+ localStorage.repo=$("repo").value;localStorage.token=$("token").value;
+ $("login").hidden=true;$("panel").hidden=false;draw();say("")
+}catch{say("الدخول فشل. راجع اسم المستودع والمفتاح.")}};
+$("add").onclick=()=>{$("find").value="";data.items.push({name:"",cat:"الأساسيات",price:0,unit:"كيلو",available:true});draw();$("list").lastChild.scrollIntoView()};
+$("save").onclick=async()=>{
+ if(data.items.some(i=>!i.name.trim()||!(i.price>0)))return say("كل صنف لازم له اسم وسعر أكبر من صفر.");
+ $("save").disabled=true;say("بيحفظ...");
+ data.updated=new Date().toLocaleDateString("en-CA");
+ const bytes=new TextEncoder().encode(JSON.stringify(data,null,1));
+ try{const res=await api({method:"PUT",body:JSON.stringify({message:"تحديث الأسعار",sha,content:btoa(String.fromCharCode(...bytes))})});
+  sha=res.content.sha;say("اتحفظ. هيظهر في الموقع خلال دقيقة أو اتنين.")}
+ catch{say("الحفظ فشل. حدّث الصفحة وجرب تاني، واتأكد إن المفتاح له صلاحية الكتابة.")}
+ $("save").disabled=false};
+if($("repo").value&&$("token").value)$("enter").click();
+</script></body></html>
