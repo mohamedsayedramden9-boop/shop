@@ -364,7 +364,7 @@
    "cat": "الأساسيات",
    "price": 5,
    "unit": "كيلو",
-   "available": false,
+   "available": true,
    "offerQty": 0.5,
    "offerPrice": -5
   }
