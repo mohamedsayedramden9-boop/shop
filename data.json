@@ -362,9 +362,9 @@
   {
    "name": "كوسه",
    "cat": "الأساسيات",
-   "price": 4,
+   "price": 5,
    "unit": "كيلو",
-   "available": true,
+   "available": false,
    "offerQty": 0.5,
    "offerPrice": -5
   }
