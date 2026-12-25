@@ -399,6 +399,50 @@
    "available": true,
    "offerQty": 2,
    "offerPrice": 65
+  },
+  {
+   "name": "طبق مشروم ",
+   "cat": "الأساسيات",
+   "price": 50,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "طبق زعتر ",
+   "cat": "الأساسيات",
+   "price": 10,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "طبق ريحان ",
+   "cat": "الأساسيات",
+   "price": 10,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "طبق روزماري ",
+   "cat": "الأساسيات",
+   "price": 10,
+   "unit": "واحدة",
+   "available": true
+  },
+  {
+   "name": "٣ اطباق اعشاب",
+   "cat": "الأساسيات",
+   "price": 25,
+   "unit": "واحدة",
+   "available": true,
+   "offerQty": 3,
+   "offerPrice": 25
+  },
+  {
+   "name": "بروكلي ",
+   "cat": "الأساسيات",
+   "price": 30,
+   "unit": "واحدة",
+   "available": true
   }
  ]
 }
